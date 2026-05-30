@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-jsr-packages"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "JSR package search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-jsr-packages"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "jsr.package/list",
+  "jsr.package/get",
+  "jsr.package/schema",
+  "health/check",
+]
+subject_kinds = ["jsr.package"]
+
+[[env]]
+key = "JSR_API_URL"
+description = "Optional JSR API base URL. Defaults to https://api.jsr.io."
+required = false
+
+[[env]]
+key = "JSR_WEB_URL"
+description = "Optional JSR web base URL. Defaults to https://jsr.io."
+required = false
+
+[[env]]
+key = "JSR_QUERY"
+description = "Package search query for list requests. Defaults to std."
+required = false
+
+[[env]]
+key = "JSR_OFFSET"
+description = "Optional local package list offset. Defaults to 0."
+required = false
+
+[[env]]
+key = "JSR_LIMIT"
+description = "Optional maximum package count from 1 to 100. Defaults to 50."
+required = false
+
+[[env]]
+key = "JSR_SCOPE"
+description = "Optional local scope filter applied after search, such as std."
+required = false
+
+[[env]]
+key = "JSR_RUNTIME"
+description = "Optional runtime compatibility filter applied after search, such as deno, node, bun, browser, or workerd."
+required = false
+
+[[env]]
+key = "JSR_LOCAL_QUERY"
+description = "Optional local text query applied to package, repository, runtime, and version fields."
+required = false
